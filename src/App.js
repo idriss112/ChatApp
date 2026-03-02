@@ -1,25 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+// ============================================================
+// App.js — Composant racine
+// ============================================================
+
+// 🔑 CHANGEMENT CLÉ : On n'exporte PLUS le socket depuis ici.
+// Le socket est maintenant géré par SocketContext.js
+// et accessible via le hook useSocket() dans chaque composant.
+// Cela évite le bug du "singleton de module" qui faisait que
+// deux onglets partageaient le même socket.
+
+import React, { useState } from "react";
+import Join from "./components/Join";
+import Chat from "./components/Chat";
+import "./App.css";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [username, setUsername] = useState("");
+    const [room, setRoom]         = useState("");
+    const [connected, setConnected] = useState(false);
+
+    return (
+        <div className="App">
+            {!connected ? (
+                <Join
+                    username={username}
+                    setUsername={setUsername}
+                    room={room}
+                    setRoom={setRoom}
+                    setConnected={setConnected}
+                />
+            ) : (
+                <Chat username={username} room={room} />
+            )}
+        </div>
+    );
 }
 
 export default App;
